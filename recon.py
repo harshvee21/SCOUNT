@@ -5,33 +5,48 @@ import sys
 from core.banner import show_banner
 from core.validator import validate_target
 
-
 show_banner()
 
-if len(sys.argv) != 2:
-
-    print("\nUsage:\n")
-    print("python3 recon.py <domain>\n")
-    print("Example:\n")
-    print("python3 recon.py google.com")
-
+# Check number of arguments
+if len(sys.argv) != 3:
+    print("\nUsage:")
+    print("python3 recon.py <command> <target>\n")
+    print("Commands:")
+    print("  scan")
+    print("  subdomains")
+    print("  http")
+    print("  ports")
+    print("  dns")
+    print("  full")
     sys.exit()
 
+command = sys.argv[1]
+target = sys.argv[2]
 
-target = sys.argv[1]
+# Supported commands
+valid_commands = [
+    "scan",
+    "subdomains",
+    "http",
+    "ports",
+    "dns",
+    "full"
+]
 
-print("\n[*] Validating target...\n")
-
-if validate_target(target):
-
-    print("[+] Target :", target)
-
-    print("\n[+] Target looks valid.")
-
-    print("\n[*] Ready for Reconnaissance...")
-
-else:
-
-    print("[!] Invalid Domain.")
-
+if command not in valid_commands:
+    print(f"\n[ERROR] Unknown command: {command}")
     sys.exit()
+
+print(f"\n[*] Command : {command}")
+
+print(f"[*] Target  : {target}")
+
+print("\n[*] Validating target...")
+
+if not validate_target(target):
+    print("[ERROR] Invalid domain.")
+    sys.exit()
+
+print("[SUCCESS] Target is valid.")
+
+print("\n[*] Ready to execute:", command)
