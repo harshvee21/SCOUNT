@@ -10,7 +10,7 @@ from core.file_manager import create_output_folder
 from modules.subfinder import run_subfinder
 from modules.httpx import run_httpx
 from modules.dnsx import run_dnsx
-
+from modules.katana import run_katana
 
 # =========================
 # START SCOUNT
@@ -194,10 +194,48 @@ if command == "scan":
         print(
             "\n[ERROR] HTTPX stage failed."
         )
+    # ==================================================
+    # STAGE 3 — KATANA
+    # ==================================================
+
+    print("\n" + "=" * 60)
+    print("STAGE 3 — WEB CRAWLING")
+    print("=" * 60)
+
+    katana_output = os.path.join(
+        output_folder,
+        "katana_urls.txt"
+    )
+
+    if http_success:
+
+        katana_success = run_katana(
+            httpx_output,
+            katana_output
+        )
+
+        if katana_success:
+
+            print(
+                f"\n[SUCCESS] Katana results saved to: "
+                f"{katana_output}"
+            )
+
+        else:
+
+            print(
+                "\n[ERROR] Katana stage failed."
+            )
+
+    else:
+
+        print(
+            "\n[ERROR] Skipping Katana because HTTPX failed."
+        )
 
 
     # ==================================================
-    # STAGE 3 — DNSX
+    # STAGE 4 — DNSX
     # ==================================================
 
     print("\n" + "=" * 60)
@@ -259,6 +297,10 @@ if command == "scan":
         f"{dnsx_output}"
     )
 
+    print(
+        f"    Katana     : "
+        f"{katana_output}"
+    )
     print("\n[+] Output directory:")
     print(f"    {output_folder}")
 
@@ -308,3 +350,4 @@ elif command == "full":
         "will be added after the individual "
         "modules are completed."
     )
+
