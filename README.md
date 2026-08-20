@@ -10,7 +10,10 @@ The goal of SCOUNT is to automate the initial reconnaissance process and organiz
 
 ## Current Version
 
-**v0.1**
+
+
+**v0.2**
+
 
 ---
 
